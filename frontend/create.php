@@ -34,38 +34,87 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <title>Thêm sinh viên</title>
-  <style>body{font-family:Arial;padding:20px} label{display:block;margin-top:8px}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thêm sinh viên mới</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 </head>
-<body>
-  <h1>Thêm sinh viên</h1>
-  <?php if ($errors): ?>
-    <div style="color:red">
-      <ul>
-        <?php foreach ($errors as $e): ?>
-          <li><?php echo htmlspecialchars($e); ?></li>
-        <?php endforeach; ?>
-      </ul>
-    </div>
-  <?php endif; ?>
+<body class="bg-light">
+  <div class="container py-4">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="card-title mb-4">Thêm sinh viên mới</h2>
+            
+            <?php if ($errors): ?>
+              <div class="alert alert-danger">
+                <ul class="mb-0">
+                  <?php foreach ($errors as $e): ?>
+                    <li><?php echo htmlspecialchars($e); ?></li>
+                  <?php endforeach; ?>
+                </ul>
+              </div>
+            <?php endif; ?>
 
-  <form method="post" action="">
-    <label>Họ tên<br>
-      <input type="text" name="fullname" value="<?php echo htmlspecialchars($old['fullname']); ?>" required>
-    </label>
-    <label>Email<br>
-      <input type="email" name="email" value="<?php echo htmlspecialchars($old['email']); ?>" required>
-    </label>
-    <label>Điện thoại<br>
-      <input type="text" name="phone" value="<?php echo htmlspecialchars($old['phone']); ?>">
-    </label>
-    <label>Địa chỉ<br>
-      <textarea name="address"><?php echo htmlspecialchars($old['address']); ?></textarea>
-    </label>
-    <p>
-      <button type="submit">Thêm</button>
-      <a href="index.php">Hủy</a>
-    </p>
-  </form>
+            <form method="post" action="" class="needs-validation" novalidate>
+              <div class="mb-3">
+                <label class="form-label">Họ tên</label>
+                <input type="text" class="form-control" name="fullname" 
+                       value="<?php echo htmlspecialchars($old['fullname']); ?>" required>
+                <div class="invalid-feedback">Vui lòng nhập họ tên</div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" name="email" 
+                       value="<?php echo htmlspecialchars($old['email']); ?>" required>
+                <div class="invalid-feedback">Vui lòng nhập email hợp lệ</div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Điện thoại</label>
+                <input type="tel" class="form-control" name="phone" 
+                       value="<?php echo htmlspecialchars($old['phone']); ?>">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Địa chỉ</label>
+                <textarea class="form-control" name="address" rows="3"
+                          ><?php echo htmlspecialchars($old['address']); ?></textarea>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                  <i class="bi bi-save"></i> Lưu
+                </button>
+                <a href="index.php" class="btn btn-light">
+                  <i class="bi bi-x-lg"></i> Hủy
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Enable Bootstrap validation
+    (() => {
+      'use strict'
+      const forms = document.querySelectorAll('.needs-validation')
+      Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+  </script>
 </body>
 </html>
